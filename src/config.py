@@ -23,6 +23,8 @@ NETWORK_TYPE = "drive"
 # Titik asal: Gerbang Utama UNS beserta koordinat cadangan (area Gerbang Utama UNS, Kentingan)
 ORIGIN_NAME = "Gerbang Utama Universitas Sebelas Maret, Surakarta"
 ORIGIN_FALLBACK_COORDS = (-7.5580, 110.8560)  # (lat, lon)
+PLACE_FALLBACK_CENTER = ORIGIN_FALLBACK_COORDS
+PLACE_FALLBACK_DISTANCE_M = 5_000
 
 # Tag OpenStreetMap untuk kandidat fasilitas kesehatan
 HEALTH_FACILITY_TAGS = {

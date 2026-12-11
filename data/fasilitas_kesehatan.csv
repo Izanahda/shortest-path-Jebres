@@ -1,0 +1,54 @@
+osm_id,name,category,latitude,longitude,snapped_node,snap_distance_m,verified
+"('node', 4052305104)",Posyandu Permata Bunda,amenity:clinic,-7.5515298,110.817449,4052303479,19.72,False
+"('node', 4052331290)",Rumah Sakit Brayat Minulya,amenity:hospital,-7.5517478,110.8146808,7353460212,48.72,False
+"('node', 4114619997)",Posyandu,amenity:clinic,-7.559709,110.8218586,4090286252,19.96,False
+"('node', 4114619998)",Puskesmas,amenity:clinic,-7.5599709,110.822507,4114620056,21.47,False
+"('node', 4123315104)",Klinik Tusuk Jarum,amenity:clinic,-7.5698281,110.8325335,1213171559,26.89,False
+"('node', 4134668843)",Nakamura Holistic Therapy,amenity:clinic,-7.5629831,110.823772,11273528433,13.03,False
+"('node', 4134668846)",Rumah Terapi Air Teknologi Jepang,amenity:clinic,-7.5628472,110.8231962,4130865285,18.46,False
+"('node', 4707633089)",Kustati,amenity:hospital,-7.5812698,110.831243,5591465742,50.06,False
+"('node', 5683659121)",Naava Green Skincare,amenity:clinic,-7.5631303,110.813954,1705761223,12.91,False
+"('node', 6130196537)",Posyandu Ngemplak Sutan RW 37,amenity:clinic,-7.5448411,110.8573709,5184810315,7.77,False
+"('node', 8922068306)",RS PKU Muhammadiyah Surakarta,amenity:hospital,-7.5649652,110.8166391,3368320757,64.28,False
+"('node', 9783077633)",Rumah Sakit Fatmawati Soekarno Putri,amenity:hospital,-7.5261288,110.8128181,5580017736,66.9,False
+"('node', 9783077638)",PUSKESMAS Pembantu Krembyongan,amenity:clinic,-7.5327225,110.8128195,1705774572,32.26,False
+"('node', 9783077676)",PUSKESMAS Pembantu Minapadi,amenity:clinic,-7.5481458,110.8186374,7352925362,64.04,False
+"('node', 9783077687)",UPT PUSKESMAS Nusukan,amenity:clinic,-7.5419839,110.819665,1706027125,28.73,False
+"('node', 9783077693)",Klinik Sriwijaya,amenity:clinic,-7.5436241,110.8185496,1706027772,17.66,False
+"('node', 9783253674)",PUSKESMAS Pembantu Cengklik,amenity:clinic,-7.5488799,110.8292728,1706028363,15.43,False
+"('node', 9784408212)",PUSKESMAS Gilingan,amenity:clinic,-7.5559781,110.8347087,5575132463,24.34,False
+"('node', 9784408221)",PUSKESMAS Pembantu Kandang Sapi,amenity:clinic,-7.5553078,110.8413341,3030836748,32.32,False
+"('node', 9784586732)",Klinik Pratama Aisyiyah,amenity:clinic,-7.5572528,110.8490941,7934621543,25.33,False
+"('node', 9787199287)",Rumah Sakit PKU Muhammadiyah,amenity:hospital,-7.5816944,110.836432,5593543857,55.11,False
+"('node', 9789389250)",Klinik Tanihara,amenity:clinic,-7.5518975,110.8134047,2341492371,16.44,False
+"('node', 9823965410)",Dr Norma Aesthetic Clinic,amenity:clinic,-7.5621015,110.8377414,9995727170,50.75,False
+"('node', 9830409215)",Klinik Mommies,amenity:clinic,-7.5609697,110.8197464,4041282106,36.89,False
+"('node', 9833067830)",Puskesmas Gambirsari,amenity:clinic,-7.544758,110.8277982,1705789376,17.19,False
+"('node', 9837927182)",Rumah Bersalin Bunda,amenity:hospital,-7.5627694,110.8343666,1706059095,18.72,False
+"('node', 9837940810)",Bidan Selfi Rawung SKM Jebres,amenity:clinic,-7.5561394,110.8451674,5573054590,10.24,False
+"('relation', 8209601)",Puskesmas Setabelan,amenity:clinic,-7.5619347999999995,110.82652598155357,1705761021,33.67,False
+"('way', 227765118)",Pustu Sawo Perumnas Palur Ngringo,amenity:clinic,-7.556915500000001,110.8720591889304,2368323066,19.86,False
+"('way', 325385427)",RSUD Ngipang,amenity:hospital,-7.5262126,110.81275437701183,5580017736,55.23,False
+"('way', 374651615)",Puskesmas Gajahan,amenity:hospital,-7.583281550000001,110.8256405974314,517642527,47.08,False
+"('way', 374656510)",RSI Kustati,amenity:hospital,-7.58069855,110.83125046854784,5591465722,42.8,False
+"('way', 535045567)",Posyandu Melati Joyosuran,amenity:clinic,-7.5897254,110.82694345486888,7350143024,12.99,False
+"('way', 535243348)",Vita Min,amenity:clinic,-7.578575949999999,110.82397685,5188573728,42.97,False
+"('way', 536320225)",Swd,amenity:clinic,-7.5587251,110.85205087548007,1706059113,25.82,False
+"('way', 537047553)",UPTD Puskesmas Pucangsawit,amenity:clinic,-7.57205475,110.8534789495769,5198340353,18.3,False
+"('way', 580005945)",Rumah Sakit Hermina Surakarta,amenity:hospital,-7.5602586,110.8402198,5541859147,63.58,False
+"('way', 580009252)",RS Triharsi Surakarta,amenity:hospital,-7.55736115,110.82477787523406,5575520328,16.94,False
+"('way', 580016746)",Klinik Mojosongo,amenity:hospital,-7.5370715,110.8385446,1705901980,22.76,False
+"('way', 636234558)",Puskesmas Sibela,amenity:hospital,-7.53593105,110.84589491592057,1706028210,24.1,False
+"('way', 670874994)",Puskesmas Ngoresan,amenity:clinic,-7.5525271,110.86240315213252,13800687289,28.03,False
+"('way', 782972077)",RS Dokter Oen Kandang Sapi,amenity:hospital,-7.555388349999999,110.83804757232086,6836624768,78.49,False
+"('way', 783804599)",RSUD Dr. Moewardi Surakarta,amenity:hospital,-7.55854435,110.84220761834507,5541859643,108.89,False
+"('way', 784987158)",Gedung Flamboyan RSUD Dr Moewardi,amenity:hospital,-7.5573295,110.84283145313663,5573054609,37.92,False
+"('way', 1002806519)",Klinik BersalinNgudi Saras,amenity:clinic,-7.5550029,110.8766161606143,5565977662,13.88,False
+"('way', 1004121509)",Posyandu RW 3,amenity:clinic,-7.554623449999999,110.86886498890637,5572724319,19.5,False
+"('way', 1008941288)",Puskesmas Jaten 2,amenity:clinic,-7.55007715,110.87574318829324,5565977554,43.31,False
+"('way', 1092340526)",Ndog,amenity:clinic,-7.542170049999999,110.8425755323235,11198731981,19.15,False
+"('way', 1155620714)",She Jum,amenity:clinic,-7.55401955,110.81140591414808,8746009669,15.5,False
+"('way', 1205178167)",Sick Gate,amenity:clinic,-7.57492495,110.9007834,5575534773,42.82,False
+"('way', 1207661815)",Laboratorium Klinik Redy,amenity:clinic,-7.53578385,110.8356192,1705898893,33.73,False
+"('way', 1388134222)",RSJD SURAKARTA,amenity:hospital,-7.55701485,110.86347466052531,13909527201,123.65,False
+"('way', 1472873980)",Rumah Sakit Jantung Emirates Indonesia,amenity:hospital,-7.5531498500000005,110.85256537749234,1706026758,57.59,False

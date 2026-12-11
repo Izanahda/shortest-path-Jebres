@@ -22,6 +22,8 @@ from src.config import (
     NETWORK_TYPE,
     ORIGIN_FALLBACK_COORDS,
     ORIGIN_NAME,
+    PLACE_FALLBACK_CENTER,
+    PLACE_FALLBACK_DISTANCE_M,
     PLACE_QUERIES,
 )
 
@@ -69,8 +71,22 @@ def download_road_network(
         except Exception as exc:  # pragma: no cover - bergantung jaringan/OSM
             last_error = exc
 
+    try:
+        G = ox.graph_from_point(
+            center_point=PLACE_FALLBACK_CENTER,
+            dist=PLACE_FALLBACK_DISTANCE_M,
+            network_type=network_type,
+            simplify=True,
+        )
+        G = _ensure_numeric_length(G)
+        ox.save_graphml(G, graph_path)
+        return G, None
+    except Exception as exc:  # pragma: no cover - bergantung jaringan/OSM
+        last_error = exc
+
     raise RuntimeError(
-        f"Gagal mengunduh jaringan jalan untuk seluruh kandidat query: {queries}"
+        "Gagal mengunduh jaringan jalan untuk seluruh kandidat query dan "
+        f"fallback koordinat {PLACE_FALLBACK_CENTER}: {queries}"
     ) from last_error
 
 
@@ -122,7 +138,7 @@ def _extract_category(row: pd.Series) -> str:
 
 def download_health_facilities(
     G: nx.MultiDiGraph,
-    place_query: str,
+    place_query: str | None,
     tags: dict[str, list[str]] | None = None,
     raw_path: Path = FACILITIES_RAW_PATH,
     clean_path: Path = FACILITIES_PATH,
@@ -131,7 +147,21 @@ def download_health_facilities(
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     active_tags = tags or HEALTH_FACILITY_TAGS
 
-    gdf = ox.features_from_place(place_query, tags=active_tags)
+    if place_query is None:
+        gdf = ox.features_from_point(
+            center_point=PLACE_FALLBACK_CENTER,
+            tags=active_tags,
+            dist=PLACE_FALLBACK_DISTANCE_M,
+        )
+    else:
+        try:
+            gdf = ox.features_from_place(place_query, tags=active_tags)
+        except Exception:  # pragma: no cover - bergantung jaringan/OSM
+            gdf = ox.features_from_point(
+                center_point=PLACE_FALLBACK_CENTER,
+                tags=active_tags,
+                dist=PLACE_FALLBACK_DISTANCE_M,
+            )
     if gdf.empty:
         empty_df = pd.DataFrame(
             columns=[
@@ -231,7 +261,7 @@ def load_health_facilities(
 
 def save_metadata(
     G: nx.MultiDiGraph,
-    place_query: str,
+    place_query: str | None,
     origin_info: dict[str, Any],
     facilities_raw_count: int,
     facilities_clean_count: int,
