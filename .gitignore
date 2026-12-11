@@ -12,6 +12,10 @@ __pycache__/
 output/
 cache/
 
+# Dokumen laporan & presentasi lokal (tidak di-push ke repo)
+docs/LAPORAN_AKHIR.md
+docs/PRESENTASI.md
+
 # File sistem
 .DS_Store
 Thumbs.db

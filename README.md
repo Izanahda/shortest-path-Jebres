@@ -35,6 +35,7 @@ shortest-path-Jebres/
 ├── tests/
 │   └── test_algorithms.py       # Pengujian offline konsistensi jarak & logika subgraf
 ├── main.ipynb                   # Notebook utama (siap dijalankan di Google Colab / Jupyter)
+├── app.py                       # Aplikasi web interaktif Streamlit (demo Dijkstra vs Floyd-Warshall)
 ├── run_all.py                   # Skrip CLI untuk menjalankan seluruh alur eksperimen secara lokal
 ├── requirements.txt             # Daftar pustaka Python yang dibutuhkan
 ├── .gitignore
@@ -90,6 +91,10 @@ Detail lengkap langkah verifikasi tersedia di [docs/CHECKLIST_DAN_DATA.md](docs/
 3. **Jalankan pengujian unit offline** (tidak memerlukan internet):
    ```powershell
    python -m unittest discover -s tests -v
+   ```
+4. **Jalankan aplikasi web interaktif (opsional, untuk demo):**
+   ```powershell
+   streamlit run app.py
    ```
 
 ---
