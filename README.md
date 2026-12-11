@@ -12,8 +12,8 @@ Repositori ini memodelkan jaringan jalan kendaraan (`network_type="drive"`) di w
 
 1. Memodelkan jaringan jalan Kecamatan Jebres menjadi graf berarah berbobot $G = (V, E)$ dengan bobot sisi berupa panjang ruas jalan (meter).
 2. Mengimplementasikan algoritma Dijkstra dan Floyd-Warshall menggunakan Python (`OSMnx` dan `NetworkX`).
-3. Menentukan rute dengan panjang minimum dari titik asal (Gerbang Utama Universitas Sebelas Maret / UNS) menuju fasilitas kesehatan yang teridentifikasi di Kecamatan Jebres (Eksperimen A).
-4. Membandingkan kesesuaian jarak dan waktu komputasi kedua algoritma pada subgraf terhubung dengan ukuran terbatas dan himpunan query yang identik (Eksperimen B).
+3. Menentukan rute dengan panjang minimum dari titik asal (Gerbang Utama UNS serta 5 titik asal uji representatif di Kec. Jebres) menuju fasilitas kesehatan yang terverifikasi (Eksperimen A).
+4. Membandingkan kesesuaian jarak, lintasan, dan waktu komputasi kedua algoritma pada subgraf koridor fasilitas maupun subgraf uji skala terbatas ($V \le 200$) dengan himpunan query yang identik (Eksperimen B).
 5. Menganalisis pengaruh ukuran graf dan jumlah query terhadap kinerja masing-masing algoritma.
 
 ---
@@ -24,17 +24,17 @@ Repositori ini memodelkan jaringan jalan kendaraan (`network_type="drive"`) di w
 shortest-path-Jebres/
 ├── data/
 │   ├── road_network.graphml         # Graf jaringan jalan OSM (7.963 simpul, 20.743 sisi)
-│   ├── fasilitas_kesehatan.csv      # 36 fasilitas kesehatan terkurasi + hasil snapping node
+│   ├── fasilitas_kesehatan.csv      # 15 fasilitas kesehatan kurasi Kec. Jebres + hasil snapping node
 │   ├── fasilitas_kesehatan_raw.csv  # Data mentah hasil query fasilitas kesehatan OSM
 │   └── metadata_osm.json            # Metadata query wilayah, koordinat asal, & waktu ambil data
 ├── src/
 │   ├── __init__.py
-│   ├── config.py                    # Konfigurasi wilayah, fallback radius, tag OSM, & parameter uji
+│   ├── config.py                    # Konfigurasi wilayah, fallback radius, 5 titik asal, & parameter uji
 │   ├── data_collection.py           # Pengunduhan jaringan jalan & fasilitas kesehatan OSM + snapping
-│   ├── algorithms.py                # Eksperimen A (Dijkstra) & Eksperimen B (Dijkstra vs Floyd-Warshall)
-│   └── visualization.py             # Visualisasi peta jaringan, peta rute, dan grafik perbandingan
+│   ├── algorithms.py                # Implementasi Dijkstra, Floyd-Warshall, & skenario eksperimen
+│   └── visualization.py             # Visualisasi peta jaringan, perbandingan rute, dan grafik kinerja
 ├── tests/
-│   └── test_algorithms.py           # Pengujian offline konsistensi jarak & logika subgraf
+│   └── test_algorithms.py           # Pengujian offline konsistensi jarak, rekonstruksi rute, & subgraf
 ├── app.py                           # Aplikasi web interaktif Streamlit (demo Dijkstra vs Floyd-Warshall)
 ├── run_all.py                       # Skrip CLI untuk menjalankan seluruh alur eksperimen
 ├── requirements.txt                 # Daftar pustaka Python yang dibutuhkan
@@ -42,23 +42,23 @@ shortest-path-Jebres/
 └── README.md
 ```
 
-Folder `output/` (peta jaringan, peta rute Dijkstra, tabel CSV hasil, dan grafik perbandingan) dibuat otomatis saat `run_all.py` dijalankan dan diabaikan oleh Git (`.gitignore`).
+Folder `output/` (peta jaringan, peta rute, tabel CSV hasil, dan grafik perbandingan) dibuat otomatis saat `run_all.py` dijalankan dan diabaikan oleh Git (`.gitignore`).
 
 ---
 
 ## Dataset & Catatan Validitas Data
 
-Dataset hasil pengambilan OpenStreetMap **sudah tersedia di dalam folder `data/`** (`data/metadata_osm.json` mencatat pengambilan menggunakan fallback radius 3.000 m dari titik tengah Kecamatan Jebres `(-7.558, 110.848)` dengan 7.963 simpul, 20.743 sisi, dan 36 fasilitas kesehatan bersih).
+Dataset hasil pengambilan OpenStreetMap **sudah tersedia di dalam folder `data/`** (`data/metadata_osm.json` mencatat graf jaringan jalan dengan 7.963 simpul dan 20.743 sisi, titik asal Gerbang Utama UNS di Jl. Ir. Sutami `(-7.563875, 110.854057)`, serta 15 fasilitas kesehatan kurasi Kec. Jebres).
 
 - Jika ingin memakai data yang sudah ada di repo, jalankan `run_all.py --skip-download` atau langsung buka `app.py`.
 - Jika ingin mengunduh ulang dari OpenStreetMap (membutuhkan internet), jalankan `run_all.py` tanpa `--skip-download`.
-- Daftar fasilitas kesehatan pada `data/fasilitas_kesehatan.csv` bersumber dari OSM (bukan daftar lengkap seluruh fasilitas di Jebres) dan perlu diperiksa kelengkapan maupun titik snapping-nya sebelum pelaporan.
+- Daftar fasilitas kesehatan pada `data/fasilitas_kesehatan.csv` bersumber dari OSM (bukan daftar lengkap seluruh fasilitas di Jebres) dan sudah melalui proses kurasi/verifikasi (`verified = True`).
 
 ---
 
 ## Cara Menjalankan (Lokal di Windows PowerShell)
 
-1. **Buat dan aktifkan virtual environment, lalu install dependensi** (cukup sekali saja):
+1. **Buat virtual environment dan install dependensi** (cukup sekali saja):
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -92,14 +92,15 @@ Dataset hasil pengambilan OpenStreetMap **sudah tersedia di dalam folder `data/`
 
 ## Luaran yang Dihasilkan (`output/`)
 
-Setelah `run_all.py` selesai dijalankan, berkas berikut akan dibuat di folder `output/`:
+Setelah `run_all.py` selesai dijalankan, berkas berikut akan tersedia di folder `output/`:
 
-- `output/peta_jaringan_jebres.png` — peta jaringan jalan beserta titik asal dan sebaran fasilitas kesehatan.
-- `output/hasil_dijkstra.csv` — panjang rute (meter), waktu komputasi, dan status keterhubungan menuju tiap fasilitas.
-- `output/rute_dijkstra_<id>.png` — visualisasi rute terpendek dari Gerbang Utama UNS menuju fasilitas tujuan.
+- `output/peta_jaringan_jebres.png` — peta jaringan jalan beserta 5 titik asal uji dan 15 fasilitas kesehatan kurasi Kec. Jebres.
+- `output/hasil_dijkstra.csv` & `output/hasil_dijkstra_multiorigin.csv` — panjang rute (meter), waktu komputasi, validasi lintasan, dan status keterhubungan dari Gerbang Utama UNS serta 5 titik asal representatif.
+- `output/ringkasan_fasilitas_terdekat.csv` — fasilitas kesehatan terdekat dari masing-masing titik asal uji.
+- `output/rute_dijkstra_<id>.png` & `output/rute_terdekat_<asal>.png` — visualisasi rute terpendek Dijkstra menuju fasilitas tujuan.
+- `output/perbandingan_fasilitas_dijkstra_vs_fw.csv` & `output/perbandingan_rute_dijkstra_vs_fw.png` — perbandingan langsung Dijkstra vs Floyd-Warshall pada subgraf koridor fasilitas ($V \le 200$).
 - `output/perbandingan_algoritma.csv` — perbandingan jarak Dijkstra vs Floyd-Warshall untuk setiap pasangan query uji beserta selisih absolutnya.
-- `output/ringkasan_skala_graf.csv` — perbandingan waktu komputasi rata-rata/median lintas ukuran subgraf (`50`, `100`, `150` simpul).
-- `output/ringkasan_jumlah_query.csv` — perbandingan waktu komputasi lintas variasi jumlah query (`10`, `50`, `100`, `250` query).
+- `output/ringkasan_skala_graf.csv` & `output/ringkasan_jumlah_query.csv` — perbandingan waktu komputasi rata-rata/median lintas ukuran subgraf (`50`, `100`, `150` simpul) dan variasi jumlah query (`10`, `50`, `100`, `250`).
 - `output/grafik_waktu_ukuran_graf.png` & `output/grafik_waktu_jumlah_query.png` — grafik perbandingan kinerja komputasi.
 
 ---

@@ -16,14 +16,14 @@
   "graph_nodes": 7963,
   "graph_edges": 20743,
   "facilities_raw_count": 38,
-  "facilities_clean_count": 36,
+  "facilities_clean_count": 15,
   "origin": {
     "name": "Gerbang Utama Universitas Sebelas Maret, Surakarta",
-    "source": "fallback_coordinates",
-    "latitude": -7.558,
-    "longitude": 110.856,
-    "snapped_node": 1706026680,
-    "snap_distance_m": 290.88
+    "source": "osm_verified_road_node",
+    "latitude": -7.563875,
+    "longitude": 110.854057,
+    "snapped_node": 1706059134,
+    "snap_distance_m": 0.0
   },
   "attribution": "© OpenStreetMap contributors (ODbL)"
 }
