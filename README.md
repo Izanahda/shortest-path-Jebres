@@ -2,7 +2,7 @@
 
 Proyek Ujian Akhir Semester (UAS) Mata Kuliah **Riset Operasi** — topik *Network Optimization*.
 
-Repositori ini memodelkan jaringan jalan kendaraan (`network_type="drive"`) di Kecamatan Jebres, Kota Surakarta sebagai **graf berarah berbobot** menggunakan data OpenStreetMap, lalu membandingkan hasil jalur terpendek dan waktu komputasi antara algoritma **Dijkstra** dan **Floyd-Warshall**.
+Repositori ini memodelkan jaringan jalan kendaraan (`network_type="drive"`) di wilayah Kecamatan Jebres, Kota Surakarta sebagai **graf berarah berbobot** menggunakan data OpenStreetMap, lalu membandingkan hasil jalur terpendek dan waktu komputasi antara algoritma **Dijkstra** dan **Floyd-Warshall**.
 
 > **Catatan Ruang Lingkup:** Model ini mengoptimalkan **panjang ruas jalan dalam meter** (`length`), bukan waktu tempuh aktual. Kemacetan, batas kecepatan, lampu lalu lintas, kondisi jalan, maupun prioritas kendaraan darurat tidak dimodelkan, sehingga hasilnya tidak dapat langsung digunakan sebagai rute tercepat atau rekomendasi navigasi ambulans operasional.
 
@@ -23,94 +23,83 @@ Repositori ini memodelkan jaringan jalan kendaraan (`network_type="drive"`) di K
 ```text
 shortest-path-Jebres/
 ├── data/
-│   └── .gitkeep                 # Tempat road_network.graphml, fasilitas_kesehatan.csv, & metadata_osm.json
-├── docs/
-│   └── CHECKLIST_DAN_DATA.md    # Panduan data otomatis vs manual & checklist pengerjaan
+│   ├── road_network.graphml         # Graf jaringan jalan OSM (7.963 simpul, 20.743 sisi)
+│   ├── fasilitas_kesehatan.csv      # 36 fasilitas kesehatan terkurasi + hasil snapping node
+│   ├── fasilitas_kesehatan_raw.csv  # Data mentah hasil query fasilitas kesehatan OSM
+│   └── metadata_osm.json            # Metadata query wilayah, koordinat asal, & waktu ambil data
 ├── src/
 │   ├── __init__.py
-│   ├── config.py                # Konfigurasi wilayah, tag OSM, koordinat fallback, parameter eksperimen
-│   ├── data_collection.py       # Pengunduhan jaringan jalan & fasilitas kesehatan OSM + snapping
-│   ├── algorithms.py            # Eksperimen A (Dijkstra) & Eksperimen B (Dijkstra vs Floyd-Warshall)
-│   └── visualization.py         # Visualisasi peta jaringan, peta rute, dan grafik perbandingan
+│   ├── config.py                    # Konfigurasi wilayah, fallback radius, tag OSM, & parameter uji
+│   ├── data_collection.py           # Pengunduhan jaringan jalan & fasilitas kesehatan OSM + snapping
+│   ├── algorithms.py                # Eksperimen A (Dijkstra) & Eksperimen B (Dijkstra vs Floyd-Warshall)
+│   └── visualization.py             # Visualisasi peta jaringan, peta rute, dan grafik perbandingan
 ├── tests/
-│   └── test_algorithms.py       # Pengujian offline konsistensi jarak & logika subgraf
-├── main.ipynb                   # Notebook utama (siap dijalankan di Google Colab / Jupyter)
-├── app.py                       # Aplikasi web interaktif Streamlit (demo Dijkstra vs Floyd-Warshall)
-├── run_all.py                   # Skrip CLI untuk menjalankan seluruh alur eksperimen secara lokal
-├── requirements.txt             # Daftar pustaka Python yang dibutuhkan
+│   └── test_algorithms.py           # Pengujian offline konsistensi jarak & logika subgraf
+├── app.py                           # Aplikasi web interaktif Streamlit (demo Dijkstra vs Floyd-Warshall)
+├── run_all.py                       # Skrip CLI untuk menjalankan seluruh alur eksperimen
+├── requirements.txt                 # Daftar pustaka Python yang dibutuhkan
 ├── .gitignore
 └── README.md
 ```
 
-Folder `output/` (peta jaringan, peta rute Dijkstra, tabel CSV hasil, dan grafik perbandingan) dibuat otomatis saat notebook atau skrip dijalankan dan diabaikan oleh Git (`.gitignore`) agar repositori tetap rapi sebelum hasil final dipilih untuk laporan.
+Folder `output/` (peta jaringan, peta rute Dijkstra, tabel CSV hasil, dan grafik perbandingan) dibuat otomatis saat `run_all.py` dijalankan dan diabaikan oleh Git (`.gitignore`).
 
 ---
 
-## Apakah Ada Data yang Harus Disiapkan Manual?
+## Dataset & Catatan Validitas Data
 
-Ringkasnya, **file dataset utama tidak perlu dicari atau dibuat manual terlebih dahulu**:
+Dataset hasil pengambilan OpenStreetMap **sudah tersedia di dalam folder `data/`** (`data/metadata_osm.json` mencatat pengambilan menggunakan fallback radius 3.000 m dari titik tengah Kecamatan Jebres `(-7.558, 110.848)` dengan 7.963 simpul, 20.743 sisi, dan 36 fasilitas kesehatan bersih).
 
-1. **Otomatis diunduh oleh program (butuh koneksi internet saat run pertama):**
-   - `data/road_network.graphml` — jaringan jalan kendaraan Kecamatan Jebres dari OpenStreetMap (`OSMnx`).
-   - `data/fasilitas_kesehatan_raw.csv` & `data/fasilitas_kesehatan.csv` — daftar kandidat fasilitas kesehatan (rumah sakit & klinik) dari OpenStreetMap.
-   - `data/metadata_osm.json` — catatan tanggal pengambilan, query, koordinat titik asal, serta jumlah simpul/sisi untuk dokumentasi laporan.
-2. **Perlu diverifikasi secara manual *setelah* unduhan awal:**
-   - Buka `data/fasilitas_kesehatan.csv` untuk memeriksa kelengkapan nama fasilitas, menghapus duplikat/entri non-klinis jika ada, serta memastikan titik snapping ke jaringan jalan sudah masuk akal.
-   - Pastikan koordinat titik asal (**Gerbang Utama UNS**) pada `data/metadata_osm.json` atau `src/config.py` memang berada di akses gerbang utama yang diinginkan.
-3. **Konteks pendukung opsional untuk laporan (bukan input kode):**
-   - Data publikasi **BPS Kota Surakarta** (*Kota Surakarta dalam Angka*) mengenai jumlah fasilitas kesehatan menurut kecamatan dapat dikutip di Bab I/IV sebagai konteks deskriptif.
-
-Detail lengkap langkah verifikasi tersedia di [docs/CHECKLIST_DAN_DATA.md](docs/CHECKLIST_DAN_DATA.md).
+- Jika ingin memakai data yang sudah ada di repo, jalankan `run_all.py --skip-download` atau langsung buka `app.py`.
+- Jika ingin mengunduh ulang dari OpenStreetMap (membutuhkan internet), jalankan `run_all.py` tanpa `--skip-download`.
+- Daftar fasilitas kesehatan pada `data/fasilitas_kesehatan.csv` bersumber dari OSM (bukan daftar lengkap seluruh fasilitas di Jebres) dan perlu diperiksa kelengkapan maupun titik snapping-nya sebelum pelaporan.
 
 ---
 
-## Cara Menjalankan
+## Cara Menjalankan (Lokal di Windows PowerShell)
 
-### Opsi 1: Google Colab (Direkomendasikan untuk Kerja Kelompok)
-
-1. Unggah `main.ipynb` (atau clone repositori ini di Colab).
-2. Jalankan sel instalasi dependensi (`osmnx`, `networkx`, `pandas`, `numpy`, `matplotlib`, `scipy`, `scikit-learn`).
-3. Jalankan seluruh sel secara berurutan untuk mengunduh data OSM, memverifikasi data fasilitas, menjalankan Eksperimen A dan B, serta menyimpan seluruh tabel dan grafik ke folder `output/`.
-
-### Opsi 2: Menjalankan Secara Lokal (Windows / Linux / macOS)
-
-1. **Buat dan aktifkan virtual environment** (di Windows PowerShell):
+1. **Buat dan aktifkan virtual environment, lalu install dependensi** (cukup sekali saja):
    ```powershell
    python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
-2. **Jalankan seluruh pipeline** (unduh data + Eksperimen A + Eksperimen B + visualisasi):
+   *(Opsional, jika ingin mengaktifkan environment di terminal: `.\.venv\Scripts\Activate.ps1`)*
+
+2. **Jalankan eksperimen lengkap menggunakan data lokal di `data/`** (menghasilkan seluruh tabel, peta, dan grafik ke `output/`):
    ```powershell
-   python run_all.py
+   .\.venv\Scripts\python.exe run_all.py --skip-download
    ```
-   Jika data sudah pernah diunduh dan Anda sudah mengedit `data/fasilitas_kesehatan.csv` secara manual, gunakan flag `--skip-download` agar skrip memakai data lokal tanpa menimpa hasil kurasi manual:
+   Jika ingin mengunduh ulang data terbaru dari OpenStreetMap:
    ```powershell
-   python run_all.py --skip-download
+   .\.venv\Scripts\python.exe run_all.py
    ```
-3. **Jalankan pengujian unit offline** (tidak memerlukan internet):
+
+3. **Jalankan aplikasi web interaktif Streamlit (`app.py`):**
    ```powershell
-   python -m unittest discover -s tests -v
+   .\.venv\Scripts\python.exe -m streamlit run app.py
    ```
-4. **Jalankan aplikasi web interaktif (opsional, untuk demo):**
+   Setelah dijalankan, buka URL lokal yang muncul di terminal (biasanya `http://localhost:8501`) melalui browser.
+   - **Tab 1:** Pencarian rute terpendek menuju fasilitas kesehatan pada graf penuh (Dijkstra).
+   - **Tab 2:** Perbandingan langsung rute, jarak, dan waktu komputasi Dijkstra vs Floyd-Warshall pada subgraf terhubung (`50`, `100`, `150` simpul).
+   - **Tab 3:** Ringkasan tabel dan grafik hasil eksperimen dari folder `output/`.
+
+4. **Jalankan pengujian unit offline** (tidak memerlukan internet):
    ```powershell
-   streamlit run app.py
+   .\.venv\Scripts\python.exe -m unittest discover -s tests -v
    ```
 
 ---
 
-## Luaran yang Dihasilkan
+## Luaran yang Dihasilkan (`output/`)
 
-Setelah eksekusi selesai, berkas berikut akan tersedia:
+Setelah `run_all.py` selesai dijalankan, berkas berikut akan dibuat di folder `output/`:
 
-- `data/road_network.graphml` — graf jaringan jalan Kecamatan Jebres.
-- `data/fasilitas_kesehatan.csv` — daftar fasilitas kesehatan terstruktur beserta koordinat dan jarak snapping.
-- `data/metadata_osm.json` — metadata pengambilan data OSM.
-- `output/peta_jaringan_jebres.png` — peta jaringan jalan beserta titik asal dan fasilitas kesehatan.
+- `output/peta_jaringan_jebres.png` — peta jaringan jalan beserta titik asal dan sebaran fasilitas kesehatan.
 - `output/hasil_dijkstra.csv` — panjang rute (meter), waktu komputasi, dan status keterhubungan menuju tiap fasilitas.
 - `output/rute_dijkstra_<id>.png` — visualisasi rute terpendek dari Gerbang Utama UNS menuju fasilitas tujuan.
 - `output/perbandingan_algoritma.csv` — perbandingan jarak Dijkstra vs Floyd-Warshall untuk setiap pasangan query uji beserta selisih absolutnya.
-- `output/ringkasan_skala_graf.csv` — perbandingan waktu komputasi rata-rata/median lintas ukuran subgraf (~50, ~100, ~150 simpul) dan variasi jumlah query.
+- `output/ringkasan_skala_graf.csv` — perbandingan waktu komputasi rata-rata/median lintas ukuran subgraf (`50`, `100`, `150` simpul).
+- `output/ringkasan_jumlah_query.csv` — perbandingan waktu komputasi lintas variasi jumlah query (`10`, `50`, `100`, `250` query).
 - `output/grafik_waktu_ukuran_graf.png` & `output/grafik_waktu_jumlah_query.png` — grafik perbandingan kinerja komputasi.
 
 ---
