@@ -1,0 +1,54 @@
+No,Fasilitas,Kategori,Node_Tujuan,Jarak_meter,Waktu_detik,Jumlah_Segmen,Status
+53,Rumah Sakit Jantung Emirates Indonesia,amenity:hospital,1706026758,368.11,0.00033819999953266233,3,Berhasil
+35,Swd,amenity:clinic,1706059113,655.3,0.0017071000002033543,5,Berhasil
+20,Klinik Pratama Aisyiyah,amenity:clinic,7934621543,1026.12,0.008293499999126652,9,Berhasil
+41,Puskesmas Ngoresan,amenity:clinic,13800687289,1033.14,0.004439899999852059,24,Berhasil
+52,RSJD SURAKARTA,amenity:hospital,13909527201,1321.35,0.009381899999425514,14,Berhasil
+27,Bidan Selfi Rawung SKM Jebres,amenity:clinic,5573054590,1338.06,0.004840800000238232,20,Berhasil
+43,RSUD Dr. Moewardi Surakarta,amenity:hospital,5541859643,1656.4,0.07941560000108439,19,Berhasil
+37,Rumah Sakit Hermina Surakarta,amenity:hospital,5541859147,1699.2,0.010540999999648193,19,Berhasil
+10,Posyandu Ngemplak Sutan RW 37,amenity:clinic,5184810315,1771.24,0.015555199999653269,27,Berhasil
+19,PUSKESMAS Pembantu Kandang Sapi,amenity:clinic,3030836748,1937.04,0.06427489999987301,27,Berhasil
+44,Gedung Flamboyan RSUD Dr Moewardi,amenity:hospital,5573054609,2041.81,0.0907253999976092,22,Berhasil
+42,RS Dokter Oen Kandang Sapi,amenity:hospital,6836624768,2309.53,0.11186150000139605,32,Berhasil
+23,Dr Norma Aesthetic Clinic,amenity:clinic,9995727170,2442.98,0.021106500000314554,31,Berhasil
+48,Ndog,amenity:clinic,11198731981,2450.72,0.02831510000032722,41,Berhasil
+26,Rumah Bersalin Bunda,amenity:hospital,1706059095,2578.26,0.020189800001389813,34,Berhasil
+18,PUSKESMAS Gilingan,amenity:clinic,5575132463,2642.7,0.14389329999903566,36,Berhasil
+36,UPTD Puskesmas Pucangsawit,amenity:clinic,5198340353,2936.44,0.03719890000138548,48,Berhasil
+40,Puskesmas Sibela,amenity:hospital,1706028210,3099.05,0.24565029999939725,56,Berhasil
+39,Klinik Mojosongo,amenity:hospital,1705901980,3391.75,0.1408305000004475,67,Berhasil
+5,Klinik Tusuk Jarum,amenity:clinic,1213171559,3395.38,0.04198079999696347,45,Berhasil
+28,Puskesmas Setabelan,amenity:clinic,1705761021,3531.26,0.032976000002236106,52,Berhasil
+17,PUSKESMAS Pembantu Cengklik,amenity:clinic,1706028363,3580.05,0.162838100000954,62,Berhasil
+38,RS Triharsi Surakarta,amenity:hospital,5575520328,3621.17,0.23208259999955771,46,Berhasil
+51,Laboratorium Klinik Redy,amenity:clinic,1705898893,3752.96,0.036515600000711856,77,Berhasil
+4,Puskesmas,amenity:clinic,4114620056,3821.62,0.0400523999996949,49,Berhasil
+25,Puskesmas Gambirsari,amenity:clinic,1705789376,3845.44,0.05334010000296985,59,Berhasil
+3,Posyandu,amenity:clinic,4090286252,3884.24,0.04148129999884986,50,Berhasil
+6,Nakamura Holistic Therapy,amenity:clinic,11273528433,3928.43,0.05029590000049211,55,Berhasil
+7,Rumah Terapi Air Teknologi Jepang,amenity:clinic,4130865285,4028.75,0.1675826999999117,57,Berhasil
+29,Pustu Sawo Perumnas Palur Ngringo,amenity:clinic,2368323066,4269.91,0.05162729999938165,56,Berhasil
+24,Klinik Mommies,amenity:clinic,4041282106,4296.61,0.04965760000050068,60,Berhasil
+46,Posyandu RW 3,amenity:clinic,5572724319,4372.93,0.35669290000078036,58,Berhasil
+32,RSI Kustati,amenity:hospital,5591465722,4577.9,0.21555309999894234,67,Berhasil
+47,Puskesmas Jaten 2,amenity:clinic,5565977554,4581.56,0.09086549999847193,44,Berhasil
+1,Posyandu Permata Bunda,amenity:clinic,4052303479,4683.35,0.2050941999987117,63,Berhasil
+8,Kustati,amenity:hospital,5591465742,4751.21,0.26543780000065453,69,Berhasil
+14,PUSKESMAS Pembantu Minapadi,amenity:clinic,7352925362,4821.45,0.4238605999998981,67,Berhasil
+21,Rumah Sakit PKU Muhammadiyah,amenity:hospital,5593543857,4843.1,0.4495440000027884,94,Berhasil
+2,Rumah Sakit Brayat Minulya,amenity:hospital,7353460212,4981.84,0.08351609999954235,70,Berhasil
+15,UPT PUSKESMAS Nusukan,amenity:clinic,1706027125,5013.45,0.40573740000036196,73,Berhasil
+11,RS PKU Muhammadiyah Surakarta,amenity:hospital,3368320757,5022.14,0.22062870000081602,69,Berhasil
+45,Klinik BersalinNgudi Saras,amenity:clinic,5565977662,5065.13,0.4797599999983504,69,Berhasil
+9,Naava Green Skincare,amenity:clinic,1705761223,5121.55,0.08474790000036592,74,Berhasil
+22,Klinik Tanihara,amenity:clinic,2341492371,5148.88,0.1416224999993574,69,Berhasil
+16,Klinik Sriwijaya,amenity:clinic,1706027772,5236.22,0.4263154000000213,85,Berhasil
+49,She Jum,amenity:clinic,8746009669,5346.35,0.08635950000098092,72,Berhasil
+31,Puskesmas Gajahan,amenity:hospital,517642527,5435.07,0.10833179999826825,77,Berhasil
+34,Vita Min,amenity:clinic,5188573728,5480.36,0.10997349999888684,67,Berhasil
+33,Posyandu Melati Joyosuran,amenity:clinic,7350143024,5737.47,0.09675289999722736,87,Berhasil
+13,PUSKESMAS Pembantu Krembyongan,amenity:clinic,1705774572,6386.8,0.2747005999990506,97,Berhasil
+12,Rumah Sakit Fatmawati Soekarno Putri,amenity:hospital,5580017736,6877.08,0.6808176000013191,111,Berhasil
+30,RSUD Ngipang,amenity:hospital,5580017736,6877.08,0.14461930000106804,111,Berhasil
+50,Sick Gate,amenity:clinic,5575534773,6990.77,0.116363299999648,96,Berhasil
