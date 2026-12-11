@@ -1,0 +1,16 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Cache Python & Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Hasil penelitian (dihasilkan ulang saat eksekusi)
+output/
+
+# File sistem
+.DS_Store
+Thumbs.db
