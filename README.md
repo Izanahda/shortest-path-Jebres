@@ -106,11 +106,13 @@ Setelah eksekusi selesai, berkas berikut akan tersedia:
 - `data/road_network.graphml` — graf jaringan jalan Kecamatan Jebres.
 - `data/fasilitas_kesehatan.csv` — daftar fasilitas kesehatan terstruktur beserta koordinat dan jarak snapping.
 - `data/metadata_osm.json` — metadata pengambilan data OSM.
-- `output/peta_jaringan_jebres.png` — peta jaringan jalan beserta titik asal dan fasilitas kesehatan.
-- `output/hasil_dijkstra.csv` — panjang rute (meter), waktu komputasi, dan status keterhubungan menuju tiap fasilitas.
-- `output/rute_dijkstra_<id>.png` — visualisasi rute terpendek dari Gerbang Utama UNS menuju fasilitas tujuan.
+- `output/peta_jaringan_jebres.png` — peta jaringan jalan beserta 5 titik asal uji dan 15 fasilitas kesehatan kurasi Kec. Jebres.
+- `output/hasil_dijkstra.csv` & `output/hasil_dijkstra_multiorigin.csv` — panjang rute (meter), waktu komputasi, validasi lintasan, dan status keterhubungan dari Gerbang Utama UNS serta 5 titik asal representatif.
+- `output/ringkasan_fasilitas_terdekat.csv` — fasilitas kesehatan terdekat dari masing-masing titik asal uji.
+- `output/rute_dijkstra_<id>.png` & `output/rute_terdekat_<asal>.png` — visualisasi rute terpendek Dijkstra menuju fasilitas tujuan.
+- `output/perbandingan_fasilitas_dijkstra_vs_fw.csv` & `output/perbandingan_rute_dijkstra_vs_fw.png` — perbandingan langsung Dijkstra vs Floyd-Warshall pada subgraf koridor fasilitas ($V \le 200$).
 - `output/perbandingan_algoritma.csv` — perbandingan jarak Dijkstra vs Floyd-Warshall untuk setiap pasangan query uji beserta selisih absolutnya.
-- `output/ringkasan_skala_graf.csv` — perbandingan waktu komputasi rata-rata/median lintas ukuran subgraf (~50, ~100, ~150 simpul) dan variasi jumlah query.
+- `output/ringkasan_skala_graf.csv` & `output/ringkasan_jumlah_query.csv` — perbandingan waktu komputasi rata-rata/median lintas ukuran subgraf (~50, ~100, ~150 simpul) dan variasi jumlah query (10, 50, 100, 250).
 - `output/grafik_waktu_ukuran_graf.png` & `output/grafik_waktu_jumlah_query.png` — grafik perbandingan kinerja komputasi.
 
 ---

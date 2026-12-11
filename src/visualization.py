@@ -22,6 +22,7 @@ def plot_network_and_facilities(
     origin_info: dict[str, Any],
     facilities_df: pd.DataFrame,
     output_path: Path = OUTPUT_DIR / "peta_jaringan_jebres.png",
+    representative_origins: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Membuat peta jaringan jalan Kec. Jebres beserta titik asal dan fasilitas kesehatan."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -41,26 +42,50 @@ def plot_network_and_facilities(
             facilities_df["longitude"],
             facilities_df["latitude"],
             c="#d62828",
-            s=45,
+            s=55,
             zorder=4,
-            label="Fasilitas Kesehatan (OSM)",
+            label="Fasilitas Kesehatan (Kurasi Jebres)",
             edgecolors="#ffffff",
             linewidths=0.6,
         )
 
-    ax.scatter(
-        [origin_info["longitude"]],
-        [origin_info["latitude"]],
-        c="#005f73",
-        marker="*",
-        s=180,
-        zorder=5,
-        label="Titik Asal (Gerbang Utama UNS)",
-        edgecolors="#ffffff",
-        linewidths=0.7,
-    )
+    if representative_origins:
+        ax.scatter(
+            [o["longitude"] for o in representative_origins],
+            [o["latitude"] for o in representative_origins],
+            c="#005f73",
+            marker="^",
+            s=110,
+            zorder=5,
+            label="Titik Asal Pengujian (5 Lokasi)",
+            edgecolors="#ffffff",
+            linewidths=0.7,
+        )
+        for o in representative_origins:
+            ax.annotate(
+                o["name"].split(" (")[0],
+                (o["longitude"], o["latitude"]),
+                textcoords="offset points",
+                xytext=(5, 5),
+                fontsize=7,
+                color="#003845",
+                weight="bold",
+                zorder=6,
+            )
+    else:
+        ax.scatter(
+            [origin_info["longitude"]],
+            [origin_info["latitude"]],
+            c="#005f73",
+            marker="*",
+            s=180,
+            zorder=5,
+            label="Titik Asal (Gerbang Utama UNS)",
+            edgecolors="#ffffff",
+            linewidths=0.7,
+        )
 
-    ax.set_title("Jaringan Jalan Kecamatan Jebres & Sebaran Fasilitas Kesehatan", fontsize=11)
+    ax.set_title("Jaringan Jalan Kecamatan Jebres, Titik Asal & Fasilitas Kesehatan", fontsize=11)
     ax.legend(loc="lower left", fontsize=8, frameon=True)
     fig.text(0.99, 0.01, OSM_ATTRIBUTION, ha="right", va="bottom", fontsize=7, color="#555555")
     fig.savefig(output_path, dpi=200, bbox_inches="tight")
@@ -174,3 +199,113 @@ def plot_scaling_charts(
         plt.close(fig)
 
     return size_chart_path, query_chart_path
+
+
+def plot_nearest_routes_multi_origin(
+    G: nx.MultiDiGraph,
+    nearest_df: pd.DataFrame,
+    routes_by_origin: dict[str, dict[int, list[Any]]],
+    output_dir: Path = OUTPUT_DIR,
+) -> list[Path]:
+    """Menyimpan peta rute menuju fasilitas kesehatan terdekat dari setiap titik asal."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    saved: list[Path] = []
+    for row in nearest_df.itertuples(index=False):
+        origin_id = str(row.Asal_ID)
+        fac_no = int(row.No_Fasilitas)
+        route = routes_by_origin.get(origin_id, {}).get(fac_no)
+        if not route or len(route) < 2:
+            continue
+        fig, ax = ox.plot_graph_route(
+            G,
+            route,
+            route_color="#005f73",
+            route_linewidth=3.2,
+            orig_dest_size=90,
+            bgcolor="#ffffff",
+            edge_color="#cbd5e1",
+            edge_linewidth=0.6,
+            node_size=0,
+            show=False,
+            close=False,
+        )
+        ax.set_title(
+            f"Rute Terdekat dari {row.Titik_Asal}\n"
+            f"Tujuan: {row.Faskes_Terdekat} ({row.Jarak_Terpendek_m:.1f} m)",
+            fontsize=10,
+        )
+        fig.text(0.99, 0.01, OSM_ATTRIBUTION, ha="right", va="bottom", fontsize=7, color="#555555")
+        out_file = output_dir / f"rute_terdekat_{origin_id}.png"
+        fig.savefig(out_file, dpi=180, bbox_inches="tight")
+        plt.close(fig)
+        saved.append(out_file)
+    return saved
+
+
+def plot_dijkstra_vs_fw_route_comparison(
+    G: nx.MultiDiGraph,
+    H: nx.DiGraph,
+    facility_comp_df: pd.DataFrame,
+    route_map: dict[str, dict[Any, list[Any]]],
+    output_path: Path = OUTPUT_DIR / "perbandingan_rute_dijkstra_vs_fw.png",
+) -> Path | None:
+    """Membuat visualisasi berdampingan rute Dijkstra dan Floyd-Warshall ke faskes terdekat."""
+    if facility_comp_df.empty:
+        return None
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    row = facility_comp_df.iloc[0]
+    target_node = int(row["Node_Tujuan"])
+    d_route = route_map["dijkstra"].get(target_node, [])
+    fw_route = route_map["floyd_warshall"].get(target_node, [])
+    if len(d_route) < 2 or len(fw_route) < 2:
+        return None
+
+    G_sub = G.subgraph(list(H.nodes)).copy()
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.5))
+    ox.plot_graph_route(
+        G_sub,
+        d_route,
+        ax=axes[0],
+        route_color="#2563eb",
+        route_linewidth=3.2,
+        orig_dest_size=80,
+        bgcolor="#ffffff",
+        edge_color="#cbd5e1",
+        edge_linewidth=0.7,
+        node_size=0,
+        show=False,
+        close=False,
+    )
+    axes[0].set_title(
+        f"Dijkstra: {row['Fasilitas']}\nJarak: {row['Dijkstra_m']:.2f} m ({row['Segmen_Dijkstra']} segmen)",
+        fontsize=9.5,
+    )
+
+    ox.plot_graph_route(
+        G_sub,
+        fw_route,
+        ax=axes[1],
+        route_color="#ea580c",
+        route_linewidth=3.2,
+        orig_dest_size=80,
+        bgcolor="#ffffff",
+        edge_color="#cbd5e1",
+        edge_linewidth=0.7,
+        node_size=0,
+        show=False,
+        close=False,
+    )
+    axes[1].set_title(
+        f"Floyd-Warshall: {row['Fasilitas']}\nJarak: {row['Floyd_Warshall_m']:.2f} m ({row['Segmen_FW']} segmen)",
+        fontsize=9.5,
+    )
+
+    fig.suptitle(
+        f"Perbandingan Rute Dijkstra vs Floyd-Warshall (Subgraf {H.number_of_nodes()} Simpul)",
+        fontsize=11,
+        fontweight="bold",
+    )
+    fig.text(0.99, 0.01, OSM_ATTRIBUTION, ha="right", va="bottom", fontsize=7, color="#555555")
+    fig.savefig(output_path, dpi=180, bbox_inches="tight")
+    plt.close(fig)
+    return output_path

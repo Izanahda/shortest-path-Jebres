@@ -41591,7 +41591,7 @@
     <edge source="719100599" target="7290086472" id="0">
       <data key="d10">[780753520, 356392698, 246431412]</data>
       <data key="d11">primary</data>
-      <data key="d12">['Jalan Kapten Pierre Tendean', 'Jembatan Kalianyar']</data>
+      <data key="d12">['Jembatan Kalianyar', 'Jalan Kapten Pierre Tendean']</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">86.52594418196561</data>
@@ -43990,7 +43990,7 @@
     </edge>
     <edge source="1696571829" target="7345479960" id="0">
       <data key="d10">[1143694289, 561172619]</data>
-      <data key="d11">['residential', 'unclassified']</data>
+      <data key="d11">['unclassified', 'residential']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">135.29952071708158</data>
@@ -62712,7 +62712,7 @@
     <edge source="1706058459" target="11261989593" id="0">
       <data key="d10">[1471816280, 158409941]</data>
       <data key="d11">tertiary</data>
-      <data key="d12">['Jalan Profesor WZ. Yohanes', 'Jl. Prof. WZ. Yohannes']</data>
+      <data key="d12">['Jl. Prof. WZ. Yohannes', 'Jalan Profesor WZ. Yohanes']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">310.4312928962439</data>
@@ -71081,7 +71081,7 @@
     <edge source="2343171769" target="6856587958" id="0">
       <data key="d10">[1211071793, 1131073126]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Gang Sindoro 5', 'Jalan Rinjani Dalam 8']</data>
+      <data key="d12">['Jalan Rinjani Dalam 8', 'Gang Sindoro 5']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">65.1082721649816</data>
@@ -73235,7 +73235,7 @@
     <edge source="2368329316" target="11217228457" id="0">
       <data key="d10">[228492049, 228199571]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Nangka 1', 'Sawo 5']</data>
+      <data key="d12">['Sawo 5', 'Nangka 1']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">15.07478707916826</data>
@@ -75049,7 +75049,7 @@
     <edge source="2371533997" target="13327408967" id="0">
       <data key="d10">[580312192, 1453244471]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Gang Sido Mulyo 1', 'Gang Sido Mulyo 3']</data>
+      <data key="d12">['Gang Sido Mulyo 3', 'Gang Sido Mulyo 1']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">106.16869765709333</data>
@@ -79283,7 +79283,7 @@
     <edge source="2816578194" target="11657485386" id="0">
       <data key="d10">[1309096900, 277121213]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Pelangi Raya', 'Eileen Regency Pelangi']</data>
+      <data key="d12">['Eileen Regency Pelangi', 'Jalan Pelangi Raya']</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">84.3248273644883</data>
@@ -82298,7 +82298,7 @@
     <edge source="3363544017" target="3363544042" id="0">
       <data key="d10">[401749305, 329481732, 329481733]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Jageran', 'Jalan Tarakan']</data>
+      <data key="d12">['Jalan Tarakan', 'Jalan Jageran']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">23.575147660377592</data>
@@ -82342,7 +82342,7 @@
     <edge source="3363544042" target="3363544017" id="0">
       <data key="d10">[401749305, 329481732, 329481733]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Jageran', 'Jalan Tarakan']</data>
+      <data key="d12">['Jalan Tarakan', 'Jalan Jageran']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">23.575147660377592</data>
@@ -94291,7 +94291,7 @@
     </edge>
     <edge source="5188267516" target="13173309554" id="0">
       <data key="d10">[325236241, 730933938]</data>
-      <data key="d11">['tertiary', 'living_street']</data>
+      <data key="d11">['living_street', 'tertiary']</data>
       <data key="d12">['Jalan Gambuh', 'Jalan Ibu Pertiwi']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
@@ -115209,7 +115209,7 @@
     <edge source="5555632203" target="13327469245" id="0">
       <data key="d10">[580312131, 580312132]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Kancil', 'Jalan Zebra 3']</data>
+      <data key="d12">['Jalan Zebra 3', 'Jalan Kancil']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">106.64024251209469</data>
@@ -115466,7 +115466,7 @@
     <edge source="5555632227" target="5555632229" id="0">
       <data key="d10">[580312145, 580312146]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Gajah', 'Jalan Beruang']</data>
+      <data key="d12">['Jalan Beruang', 'Jalan Gajah']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">149.6967651247001</data>
@@ -115490,7 +115490,7 @@
     <edge source="5555632229" target="5555632227" id="0">
       <data key="d10">[580312145, 580312146]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Gajah', 'Jalan Beruang']</data>
+      <data key="d12">['Jalan Beruang', 'Jalan Gajah']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">149.6967651247001</data>
@@ -138615,7 +138615,7 @@
     <edge source="5587847710" target="5589580330" id="0">
       <data key="d10">[584811141, 731541119]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Jalan Sibela Dalam 1', 'Jalan Sibela Dalam 2']</data>
+      <data key="d12">['Jalan Sibela Dalam 2', 'Jalan Sibela Dalam 1']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">95.86194216686678</data>
@@ -139656,7 +139656,7 @@
     <edge source="5589580210" target="6856615580" id="0">
       <data key="d10">[584811131, 732248844]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Jalan Rinjani Barat 4', 'Jalan Rinjani Barat 2']</data>
+      <data key="d12">['Jalan Rinjani Barat 2', 'Jalan Rinjani Barat 4']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">176.72050744181055</data>
@@ -139793,7 +139793,7 @@
     <edge source="5589580330" target="5587847710" id="0">
       <data key="d10">[584811141, 731541119]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Jalan Sibela Dalam 1', 'Jalan Sibela Dalam 2']</data>
+      <data key="d12">['Jalan Sibela Dalam 2', 'Jalan Sibela Dalam 1']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">95.86194216686677</data>
@@ -142220,7 +142220,7 @@
     <edge source="5589829239" target="6856524463" id="0">
       <data key="d10">[158376691, 584845389]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Jalan Dempo Dalam 2', 'Jalan Dempo Dalam 3']</data>
+      <data key="d12">['Jalan Dempo Dalam 3', 'Jalan Dempo Dalam 2']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">112.03841779559511</data>
@@ -152520,7 +152520,7 @@
     <edge source="6856524463" target="5589829239" id="0">
       <data key="d10">[158376691, 584845389]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Jalan Dempo Dalam 2', 'Jalan Dempo Dalam 3']</data>
+      <data key="d12">['Jalan Dempo Dalam 3', 'Jalan Dempo Dalam 2']</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">112.03841779559511</data>
@@ -153292,7 +153292,7 @@
     <edge source="6856587958" target="2343171769" id="0">
       <data key="d10">[1211071793, 1131073126]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Gang Sindoro 5', 'Jalan Rinjani Dalam 8']</data>
+      <data key="d12">['Jalan Rinjani Dalam 8', 'Gang Sindoro 5']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">65.1082721649816</data>
@@ -154320,7 +154320,7 @@
     <edge source="6856615580" target="5589580210" id="0">
       <data key="d10">[584811131, 732248844]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Jalan Rinjani Barat 4', 'Jalan Rinjani Barat 2']</data>
+      <data key="d12">['Jalan Rinjani Barat 2', 'Jalan Rinjani Barat 4']</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">176.72050744181055</data>
@@ -163382,7 +163382,7 @@
     <edge source="7290798349" target="7290329869" id="0">
       <data key="d10">[780753517, 780753518, 780753519]</data>
       <data key="d11">primary</data>
-      <data key="d12">['Jalan Kapten Pierre Tendean', 'Jembatan Kalianyar']</data>
+      <data key="d12">['Jembatan Kalianyar', 'Jalan Kapten Pierre Tendean']</data>
       <data key="d13">True</data>
       <data key="d14">False</data>
       <data key="d15">119.8439527737066</data>
@@ -168169,7 +168169,7 @@
     </edge>
     <edge source="7345479960" target="1696571829" id="0">
       <data key="d10">[1143694289, 561172619]</data>
-      <data key="d11">['residential', 'unclassified']</data>
+      <data key="d11">['unclassified', 'residential']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">135.29952071708158</data>
@@ -173808,7 +173808,7 @@
     <edge source="7354056607" target="7354056606" id="0">
       <data key="d10">[329384027, 786500429, 786500430]</data>
       <data key="d11">residential</data>
-      <data key="d23">['2-4', '3']</data>
+      <data key="d23">['3', '2-4']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">10.052632028685112</data>
@@ -175605,7 +175605,7 @@
     <edge source="7374625969" target="7451063431" id="0">
       <data key="d10">[582835323, 582835324]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Merapi IV', 'Jalan Merapi VI']</data>
+      <data key="d12">['Jalan Merapi VI', 'Jalan Merapi IV']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">36.99700811177907</data>
@@ -176395,7 +176395,7 @@
     <edge source="7451063431" target="7374625969" id="0">
       <data key="d10">[582835323, 582835324]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Merapi IV', 'Jalan Merapi VI']</data>
+      <data key="d12">['Jalan Merapi VI', 'Jalan Merapi IV']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">36.99700811177907</data>
@@ -190547,7 +190547,7 @@
     <edge source="11261989593" target="1706058459" id="0">
       <data key="d10">[1471816280, 158409941]</data>
       <data key="d11">tertiary</data>
-      <data key="d12">['Jalan Profesor WZ. Yohanes', 'Jl. Prof. WZ. Yohannes']</data>
+      <data key="d12">['Jl. Prof. WZ. Yohannes', 'Jalan Profesor WZ. Yohanes']</data>
       <data key="d13">False</data>
       <data key="d14">False</data>
       <data key="d15">310.4312928962439</data>
@@ -190835,7 +190835,7 @@
     <edge source="11273444416" target="5572724510" id="0">
       <data key="d10">[1502454994, 582787454]</data>
       <data key="d11">living_street</data>
-      <data key="d12">['Gg. Teratai', 'Jl. Surya 8']</data>
+      <data key="d12">['Jl. Surya 8', 'Gg. Teratai']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">210.7153161671295</data>
@@ -193103,7 +193103,7 @@
     <edge source="11657485386" target="2816578194" id="0">
       <data key="d10">[1309096900, 277121213]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Pelangi Raya', 'Eileen Regency Pelangi']</data>
+      <data key="d12">['Eileen Regency Pelangi', 'Jalan Pelangi Raya']</data>
       <data key="d13">False</data>
       <data key="d14">True</data>
       <data key="d15">84.3248273644883</data>
@@ -195496,7 +195496,7 @@
     </edge>
     <edge source="13173309554" target="5188267516" id="0">
       <data key="d10">[325236241, 730933938]</data>
-      <data key="d11">['tertiary', 'living_street']</data>
+      <data key="d11">['living_street', 'tertiary']</data>
       <data key="d12">['Jalan Gambuh', 'Jalan Ibu Pertiwi']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
@@ -197518,7 +197518,7 @@
     <edge source="13327469245" target="5555632203" id="0">
       <data key="d10">[580312131, 580312132]</data>
       <data key="d11">residential</data>
-      <data key="d12">['Jalan Kancil', 'Jalan Zebra 3']</data>
+      <data key="d12">['Jalan Zebra 3', 'Jalan Kancil']</data>
       <data key="d13">False</data>
       <data key="d14">[False, True]</data>
       <data key="d15">106.64024251209467</data>
@@ -203444,7 +203444,7 @@
       <data key="d15">66.14822517541099</data>
       <data key="d16">LINESTRING (110.8400196 -7.5840238, 110.839964 -7.5839961, 110.839927 -7.5839795, 110.8398685 -7.5839609, 110.8398066 -7.5839397, 110.8397113 -7.5839047, 110.8394573 -7.5838177)</data>
     </edge>
-    <data key="d0">2026-12-11 16:59:29</data>
+    <data key="d0">2026-12-11 18:50:46</data>
     <data key="d1">OSMnx 2.2.0</data>
     <data key="d2">epsg:4326</data>
     <data key="d3">True</data>

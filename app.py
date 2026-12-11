@@ -12,7 +12,13 @@ import osmnx as ox
 import pandas as pd
 import streamlit as st
 
-from src.algorithms import extract_connected_subgraph, to_simple_digraph
+from src.algorithms import (
+    dijkstra_shortest_path,
+    extract_connected_subgraph,
+    floyd_warshall_all_pairs,
+    reconstruct_floyd_warshall_path,
+    to_simple_digraph,
+)
 from src.config import METADATA_PATH, OUTPUT_DIR, SUBGRAPH_TARGET_SIZES
 from src.data_collection import load_health_facilities, load_road_network, resolve_origin
 
@@ -200,7 +206,7 @@ def main() -> None:
                 else:
                     t0 = time.perf_counter()
                     try:
-                        distance_m, route = nx.single_source_dijkstra(
+                        distance_m, route = dijkstra_shortest_path(
                             DG, source=src_node, target=dst_node, weight="length"
                         )
                         elapsed = time.perf_counter() - t0
@@ -274,7 +280,7 @@ def main() -> None:
                 # 1. Dijkstra
                 t0 = time.perf_counter()
                 try:
-                    d_dist, d_route = nx.single_source_dijkstra(
+                    d_dist, d_route = dijkstra_shortest_path(
                         H, source=src_sub, target=dst_sub, weight="length"
                     )
                     d_time = time.perf_counter() - t0
@@ -285,15 +291,17 @@ def main() -> None:
 
                 # 2. Floyd-Warshall (hitung matriks semua pasangan lalu ambil hasil)
                 t0 = time.perf_counter()
-                pred, fw_dist_map = nx.floyd_warshall_predecessor_and_distance(
+                fw_nodes, fw_idx, fw_dist_mat, fw_next = floyd_warshall_all_pairs(
                     H, weight="length"
                 )
                 fw_matrix_time = time.perf_counter() - t0
 
                 t_lookup0 = time.perf_counter()
-                fw_dist = float(fw_dist_map[src_sub].get(dst_sub, float("inf")))
+                fw_dist = float(fw_dist_mat[fw_idx[src_sub]][fw_idx[dst_sub]])
                 if fw_dist < float("inf"):
-                    fw_route = nx.reconstruct_path(src_sub, dst_sub, pred)
+                    fw_route = reconstruct_floyd_warshall_path(
+                        fw_nodes, fw_idx, fw_next, src_sub, dst_sub
+                    )
                     fw_ok = True
                 else:
                     fw_route = []

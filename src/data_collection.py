@@ -25,6 +25,7 @@ from src.config import (
     ORIGIN_FALLBACK_COORDS,
     ORIGIN_NAME,
     PLACE_QUERIES,
+    REPRESENTATIVE_ORIGINS,
 )
 
 
@@ -126,6 +127,32 @@ def resolve_origin(
         "snapped_node": node_id,
         "snap_distance_m": round(snap_dist, 2),
     }
+
+
+def resolve_representative_origins(
+    G: nx.MultiDiGraph,
+    origins_config: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Memetakan beberapa titik asal representatif di Kec. Jebres ke node graf terdekat."""
+    configs = origins_config or REPRESENTATIVE_ORIGINS
+    resolved: list[dict[str, Any]] = []
+    for item in configs:
+        lat, lon = item["coords"]
+        node_id = int(ox.distance.nearest_nodes(G, X=lon, Y=lat))
+        node_data = G.nodes[node_id]
+        snap_dist = haversine_meters(lat, lon, float(node_data["y"]), float(node_data["x"]))
+        resolved.append(
+            {
+                "id": item["id"],
+                "name": item["name"],
+                "source": "osm_verified_coords",
+                "latitude": float(lat),
+                "longitude": float(lon),
+                "snapped_node": node_id,
+                "snap_distance_m": round(snap_dist, 2),
+            }
+        )
+    return resolved
 
 
 def _extract_category(row: pd.Series) -> str:
