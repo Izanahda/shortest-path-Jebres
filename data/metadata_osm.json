@@ -1,0 +1,29 @@
+{
+  "retrieved_at_utc": "2026-12-11T10:01:15.855328+00:00",
+  "place_query": "point:-7.558,110.848;dist=3000m",
+  "network_type": "drive",
+  "tags": {
+    "amenity": [
+      "hospital",
+      "clinic"
+    ],
+    "healthcare": [
+      "hospital",
+      "clinic",
+      "centre"
+    ]
+  },
+  "graph_nodes": 7963,
+  "graph_edges": 20743,
+  "facilities_raw_count": 38,
+  "facilities_clean_count": 36,
+  "origin": {
+    "name": "Gerbang Utama Universitas Sebelas Maret, Surakarta",
+    "source": "fallback_coordinates",
+    "latitude": -7.558,
+    "longitude": 110.856,
+    "snapped_node": 1706026680,
+    "snap_distance_m": 290.88
+  },
+  "attribution": "© OpenStreetMap contributors (ODbL)"
+}

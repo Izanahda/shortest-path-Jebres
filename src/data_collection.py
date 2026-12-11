@@ -16,6 +16,8 @@ from src.config import (
     DATA_DIR,
     FACILITIES_PATH,
     FACILITIES_RAW_PATH,
+    FALLBACK_CENTER_COORDS,
+    FALLBACK_RADIUS_M,
     GRAPH_PATH,
     HEALTH_FACILITY_TAGS,
     METADATA_PATH,
@@ -69,9 +71,24 @@ def download_road_network(
         except Exception as exc:  # pragma: no cover - bergantung jaringan/OSM
             last_error = exc
 
-    raise RuntimeError(
-        f"Gagal mengunduh jaringan jalan untuk seluruh kandidat query: {queries}"
-    ) from last_error
+    try:
+        G = ox.graph_from_point(
+            FALLBACK_CENTER_COORDS,
+            dist=FALLBACK_RADIUS_M,
+            network_type=network_type,
+            simplify=True,
+        )
+        G = _ensure_numeric_length(G)
+        ox.save_graphml(G, graph_path)
+        fallback_label = (
+            f"point:{FALLBACK_CENTER_COORDS[0]},{FALLBACK_CENTER_COORDS[1]};"
+            f"dist={FALLBACK_RADIUS_M}m"
+        )
+        return G, fallback_label
+    except Exception as exc:  # pragma: no cover - bergantung jaringan/OSM
+        raise RuntimeError(
+            f"Gagal mengunduh jaringan jalan untuk query {queries} maupun fallback radius."
+        ) from (last_error or exc)
 
 
 def load_road_network(graph_path: Path = GRAPH_PATH) -> nx.MultiDiGraph:
@@ -131,7 +148,12 @@ def download_health_facilities(
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     active_tags = tags or HEALTH_FACILITY_TAGS
 
-    gdf = ox.features_from_place(place_query, tags=active_tags)
+    if place_query.startswith("point:"):
+        gdf = ox.features_from_point(
+            FALLBACK_CENTER_COORDS, tags=active_tags, dist=FALLBACK_RADIUS_M
+        )
+    else:
+        gdf = ox.features_from_place(place_query, tags=active_tags)
     if gdf.empty:
         empty_df = pd.DataFrame(
             columns=[

@@ -10,6 +10,7 @@ __pycache__/
 
 # Hasil penelitian (dihasilkan ulang saat eksekusi)
 output/
+cache/
 
 # File sistem
 .DS_Store
